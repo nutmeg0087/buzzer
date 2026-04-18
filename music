@@ -1,0 +1,39 @@
+from machine import Pin, PWM
+import time
+
+buzzer = PWM(Pin(22))
+buzzer.duty_u16(0)
+
+# Notes (Hz)
+E = 659
+G = 784
+A = 880
+B = 988
+D = 587
+C = 523
+
+def tone(freq, duration):
+    buzzer.freq(freq)
+    buzzer.duty_u16(30000)
+    time.sleep(duration)
+    buzzer.duty_u16(0)
+    time.sleep(0.05)
+
+while True:
+    # --- Forest-style motif ---
+    tone(E, 0.25)
+    tone(G, 0.25)
+    tone(B, 0.5)
+
+    tone(A, 0.25)
+    tone(G, 0.25)
+    tone(E, 0.5)
+
+    tone(D, 0.25)
+    tone(E, 0.25)
+    tone(G, 0.5)
+
+    tone(B, 0.5)
+    tone(A, 0.5)
+
+    time.sleep(1)
